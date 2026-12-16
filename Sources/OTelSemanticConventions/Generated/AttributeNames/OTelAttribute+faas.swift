@@ -17,10 +17,11 @@ extension OTelAttribute {
     #if Experimental
     /// `faas` namespace
     public enum faas {
-        /// `faas.coldstart` **UNSTABLE**: A boolean that is true if the serverless function is executed for the first time (aka cold-start).
+        /// `faas.coldstart` **UNSTABLE**: Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start).
         ///
-        /// - Stability: development
+        /// - Stability: experimental
         /// - Type: boolean
+        @available(*, deprecated, renamed: "OTelAttribute.faas.invocation.coldStart")
         public static let coldstart = "faas.coldstart"
 
         /// `faas.cron` **UNSTABLE**: A string containing the schedule period as [Cron Expression](https://docs.oracle.com/cd/E12058_01/doc/doc.1014/e12030/cron_expressions.htm).
@@ -32,18 +33,20 @@ extension OTelAttribute {
 
         /// `faas.instance` **UNSTABLE**: The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version.
         ///
-        /// - Stability: development
+        /// - Stability: experimental
         /// - Type: string
         /// - Example: `2021/06/28/[$LATEST]2f399eb14537447da05ab2a2e39309de`
         ///
         /// - **AWS Lambda:** Use the (full) log stream name.
-        public static let instance = "faas.instance"
+        @available(*, deprecated, renamed: "OTelAttribute.faas.instance.id")
+        public static let _instance = "faas.instance"
 
         /// `faas.invocation_id` **UNSTABLE**: The invocation ID of the current function invocation.
         ///
-        /// - Stability: development
+        /// - Stability: experimental
         /// - Type: string
         /// - Example: `af9d5aa4-a685-4c5f-a22b-444f80b3cc28`
+        @available(*, deprecated, renamed: "OTelAttribute.faas.invocation.id")
         public static let invocationId = "faas.invocation_id"
 
         /// `faas.invoked_name` **UNSTABLE**: The name of the invoked function.
@@ -114,9 +117,10 @@ extension OTelAttribute {
 
         /// `faas.time` **UNSTABLE**: A string containing the function invocation time in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
         ///
-        /// - Stability: development
+        /// - Stability: experimental
         /// - Type: string
         /// - Example: `2020-01-23T13:47:06Z`
+        @available(*, deprecated, renamed: "OTelAttribute.faas.invocation.startTime")
         public static let time = "faas.time"
 
         /// `faas.trigger` **UNSTABLE**: Type of the trigger which caused this function invocation.
@@ -184,6 +188,41 @@ extension OTelAttribute {
             /// - Type: string
             /// - Example: `2020-01-23T13:47:06Z`
             public static let time = "faas.document.time"
+        }
+
+        /// `faas.instance` namespace
+        public enum instance {
+            /// `faas.instance.id` **UNSTABLE**: The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version.
+            ///
+            /// - Stability: development
+            /// - Type: string
+            /// - Example: `2021/06/28/[$LATEST]2f399eb14537447da05ab2a2e39309de`
+            ///
+            /// - **AWS Lambda:** Use the (full) log stream name.
+            public static let id = "faas.instance.id"
+        }
+
+        /// `faas.invocation` namespace
+        public enum invocation {
+            /// `faas.invocation.cold_start` **UNSTABLE**: Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start).
+            ///
+            /// - Stability: development
+            /// - Type: boolean
+            public static let coldStart = "faas.invocation.cold_start"
+
+            /// `faas.invocation.id` **UNSTABLE**: The invocation ID of the current function invocation.
+            ///
+            /// - Stability: development
+            /// - Type: string
+            /// - Example: `af9d5aa4-a685-4c5f-a22b-444f80b3cc28`
+            public static let id = "faas.invocation.id"
+
+            /// `faas.invocation.start_time` **UNSTABLE**: A string containing the function invocation time in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
+            ///
+            /// - Stability: development
+            /// - Type: string
+            /// - Example: `2020-01-23T13:47:06Z`
+            public static let startTime = "faas.invocation.start_time"
         }
     }
     #endif

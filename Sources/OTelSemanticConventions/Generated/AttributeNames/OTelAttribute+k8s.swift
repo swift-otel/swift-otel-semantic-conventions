@@ -292,6 +292,46 @@ extension OTelAttribute {
         #if Experimental
         /// `k8s.hpa` namespace
         public enum hpa {
+            /// `k8s.hpa.annotation` **UNSTABLE**: The annotation placed on the HorizontalPodAutoscaler, the `<key>` being the annotation name, the value being the annotation value, even if the value is empty.
+            ///
+            /// - Stability: development
+            /// - Type: templateString
+            /// - Examples:
+            ///     - `{"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler"}`
+            ///     - ``
+            ///
+            /// Examples:
+            ///
+            /// - An annotation `kubectl.kubernetes.io/last-applied-configuration` with value `{"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler"}` SHOULD be recorded as
+            ///   the `k8s.hpa.annotation.kubectl.kubernetes.io/last-applied-configuration` attribute with the same value.
+            /// - An annotation `data` with empty string value SHOULD be recorded as
+            ///   the `k8s.hpa.annotation.data` attribute with value `""`.
+            ///
+            /// > [!WARNING]
+            /// >
+            /// > Annotation values are user-defined and may contain sensitive (PII) data.
+            public static let annotation = "k8s.hpa.annotation"
+
+            /// `k8s.hpa.label` **UNSTABLE**: The label placed on the HorizontalPodAutoscaler, the `<key>` being the label name, the value being the label value, even if the value is empty.
+            ///
+            /// - Stability: development
+            /// - Type: templateString
+            /// - Examples:
+            ///     - `checkout`
+            ///     - ``
+            ///
+            /// Examples:
+            ///
+            /// - A label `team` with value `checkout` SHOULD be recorded as
+            ///   the `k8s.hpa.label.team` attribute with value `"checkout"`.
+            /// - A label `data` with empty string value SHOULD be recorded as
+            ///   the `k8s.hpa.label.data` attribute with value `""`.
+            ///
+            /// > [!WARNING]
+            /// >
+            /// > Label values are user-defined and may contain sensitive (PII) data.
+            public static let label = "k8s.hpa.label"
+
             /// `k8s.hpa.name` **UNSTABLE**: The name of the horizontal pod autoscaler.
             ///
             /// - Stability: development
@@ -320,9 +360,9 @@ extension OTelAttribute {
                 public static let `type` = "k8s.hpa.metric.type"
             }
 
-            /// `k8s.hpa.scaletargetref` namespace
-            public enum scaletargetref {
-                /// `k8s.hpa.scaletargetref.api_version` **UNSTABLE**: The API version of the target resource to scale for the HorizontalPodAutoscaler.
+            /// `k8s.hpa.scale_target_ref` namespace
+            public enum scaleTargetRef {
+                /// `k8s.hpa.scale_target_ref.api_version` **UNSTABLE**: The API version of the target resource to scale for the HorizontalPodAutoscaler.
                 ///
                 /// - Stability: development
                 /// - Type: string
@@ -331,9 +371,9 @@ extension OTelAttribute {
                 ///     - `autoscaling/v2`
                 ///
                 /// This maps to the `apiVersion` field in the `scaleTargetRef` of the HPA spec.
-                public static let apiVersion = "k8s.hpa.scaletargetref.api_version"
+                public static let apiVersion = "k8s.hpa.scale_target_ref.api_version"
 
-                /// `k8s.hpa.scaletargetref.kind` **UNSTABLE**: The kind of the target resource to scale for the HorizontalPodAutoscaler.
+                /// `k8s.hpa.scale_target_ref.kind` **UNSTABLE**: The kind of the target resource to scale for the HorizontalPodAutoscaler.
                 ///
                 /// - Stability: development
                 /// - Type: string
@@ -342,9 +382,9 @@ extension OTelAttribute {
                 ///     - `StatefulSet`
                 ///
                 /// This maps to the `kind` field in the `scaleTargetRef` of the HPA spec.
-                public static let kind = "k8s.hpa.scaletargetref.kind"
+                public static let kind = "k8s.hpa.scale_target_ref.kind"
 
-                /// `k8s.hpa.scaletargetref.name` **UNSTABLE**: The name of the target resource to scale for the HorizontalPodAutoscaler.
+                /// `k8s.hpa.scale_target_ref.name` **UNSTABLE**: The name of the target resource to scale for the HorizontalPodAutoscaler.
                 ///
                 /// - Stability: development
                 /// - Type: string
@@ -353,6 +393,39 @@ extension OTelAttribute {
                 ///     - `my-statefulset`
                 ///
                 /// This maps to the `name` field in the `scaleTargetRef` of the HPA spec.
+                public static let name = "k8s.hpa.scale_target_ref.name"
+            }
+
+            /// `k8s.hpa.scaletargetref` namespace
+            public enum scaletargetref {
+                /// `k8s.hpa.scaletargetref.api_version` **UNSTABLE**: Deprecated, use `k8s.hpa.scale_target_ref.api_version` instead.
+                ///
+                /// - Stability: development
+                /// - Type: string
+                /// - Examples:
+                ///     - `apps/v1`
+                ///     - `autoscaling/v2`
+                @available(*, deprecated, renamed: "OTelAttribute.k8s.hpa.scaleTargetRef.apiVersion")
+                public static let apiVersion = "k8s.hpa.scaletargetref.api_version"
+
+                /// `k8s.hpa.scaletargetref.kind` **UNSTABLE**: Deprecated, use `k8s.hpa.scale_target_ref.kind` instead.
+                ///
+                /// - Stability: development
+                /// - Type: string
+                /// - Examples:
+                ///     - `Deployment`
+                ///     - `StatefulSet`
+                @available(*, deprecated, renamed: "OTelAttribute.k8s.hpa.scaleTargetRef.kind")
+                public static let kind = "k8s.hpa.scaletargetref.kind"
+
+                /// `k8s.hpa.scaletargetref.name` **UNSTABLE**: Deprecated, use `k8s.hpa.scale_target_ref.name` instead.
+                ///
+                /// - Stability: development
+                /// - Type: string
+                /// - Examples:
+                ///     - `my-deployment`
+                ///     - `my-statefulset`
+                @available(*, deprecated, renamed: "OTelAttribute.k8s.hpa.scaleTargetRef.name")
                 public static let name = "k8s.hpa.scaletargetref.name"
             }
         }
@@ -645,6 +718,27 @@ extension OTelAttribute {
             /// [K8s PersistentVolumeSpec](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-v1/#PersistentVolumeSpec).
             public static let reclaimPolicy = "k8s.persistentvolume.reclaim_policy"
 
+            /// `k8s.persistentvolume.type` **UNSTABLE**: The type (volume source) of the PersistentVolume.
+            ///
+            /// - Stability: development
+            /// - Type: enum
+            ///     - `csi`: A [CSI](https://kubernetes.io/docs/concepts/storage/volumes/#csi) volume
+            ///     - `local`: A [local](https://kubernetes.io/docs/concepts/storage/volumes/#local) volume
+            ///     - `hostPath`: A [hostPath](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath) volume
+            ///     - `nfs`: An [nfs](https://kubernetes.io/docs/concepts/storage/volumes/#nfs) volume
+            ///     - `iscsi`: An [iscsi](https://kubernetes.io/docs/concepts/storage/volumes/#iscsi) volume
+            ///     - `fc`: A [fibre channel](https://kubernetes.io/docs/concepts/storage/volumes/#fc) volume
+            /// - Examples:
+            ///     - `csi`
+            ///     - `local`
+            ///
+            /// This attribute aligns with the volume source field set in the
+            /// [K8s PersistentVolumeSpec](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-v1/#PersistentVolumeSpec).
+            ///
+            /// The set of possible values is not limited to those listed here.
+            /// When another volume source is used, the exact field name as reported by the Kubernetes API SHOULD be used.
+            public static let `type` = "k8s.persistentvolume.type"
+
             /// `k8s.persistentvolume.uid` **UNSTABLE**: The UID of the PersistentVolume.
             ///
             /// - Stability: development
@@ -879,6 +973,36 @@ extension OTelAttribute {
                 ///     - `Evicted`
                 ///     - `NodeAffinity`
                 public static let reason = "k8s.pod.status.reason"
+            }
+            #endif
+
+            #if Experimental
+            /// `k8s.pod.volume` namespace
+            public enum volume {
+                /// `k8s.pod.volume.name` **UNSTABLE**: The name of the K8s Pod volume.
+                ///
+                /// - Stability: development
+                /// - Type: string
+                /// - Example: `volume0`
+                public static let name = "k8s.pod.volume.name"
+
+                /// `k8s.pod.volume.type` **UNSTABLE**: The type of the K8s Pod volume.
+                ///
+                /// - Stability: development
+                /// - Type: enum
+                ///     - `persistentVolumeClaim`: A [persistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/volumes/#persistentvolumeclaim) volume
+                ///     - `configMap`: A [configMap](https://kubernetes.io/docs/concepts/storage/volumes/#configmap) volume
+                ///     - `downwardAPI`: A [downwardAPI](https://kubernetes.io/docs/concepts/storage/volumes/#downwardapi) volume
+                ///     - `emptyDir`: An [emptyDir](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir) volume
+                ///     - `secret`: A [secret](https://kubernetes.io/docs/concepts/storage/volumes/#secret) volume
+                ///     - `local`: A [local](https://kubernetes.io/docs/concepts/storage/volumes/#local) volume
+                /// - Examples:
+                ///     - `emptyDir`
+                ///     - `persistentVolumeClaim`
+                ///
+                /// The volume source declared in the Pod spec, e.g. `persistentVolumeClaim`. The type of the backing
+                /// PersistentVolume is recorded in `k8s.persistentvolume.type`.
+                public static let `type` = "k8s.pod.volume.type"
             }
             #endif
         }
@@ -1219,14 +1343,15 @@ extension OTelAttribute {
         #if Experimental
         /// `k8s.volume` namespace
         public enum volume {
-            /// `k8s.volume.name` **UNSTABLE**: The name of the K8s volume.
+            /// `k8s.volume.name` **UNSTABLE**: Deprecated, use `k8s.pod.volume.name` instead.
             ///
             /// - Stability: development
             /// - Type: string
             /// - Example: `volume0`
+            @available(*, deprecated, renamed: "OTelAttribute.k8s.pod.volume.name")
             public static let name = "k8s.volume.name"
 
-            /// `k8s.volume.type` **UNSTABLE**: The type of the K8s volume.
+            /// `k8s.volume.type` **UNSTABLE**: Deprecated, use `k8s.pod.volume.type` instead.
             ///
             /// - Stability: development
             /// - Type: enum
@@ -1239,6 +1364,7 @@ extension OTelAttribute {
             /// - Examples:
             ///     - `emptyDir`
             ///     - `persistentVolumeClaim`
+            @available(*, deprecated, renamed: "OTelAttribute.k8s.pod.volume.type")
             public static let `type` = "k8s.volume.type"
         }
         #endif

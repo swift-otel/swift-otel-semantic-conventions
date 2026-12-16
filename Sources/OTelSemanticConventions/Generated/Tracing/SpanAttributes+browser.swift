@@ -46,6 +46,12 @@ extension SpanAttributes {
             /// - Type: stringArray
             ///
             /// This value is intended to be taken from the [UA client hints API](https://wicg.github.io/ua-client-hints/#interface) (`navigator.userAgentData.brands`).
+            @available(
+                *,
+                deprecated,
+                message:
+                    "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+            )
             public var brands: SpanAttributeKey<[String]> { .init(name: OTelAttribute.browser.brands) }
 
             /// `browser.language` **UNSTABLE**: Preferred language of the user using the browser
@@ -59,6 +65,12 @@ extension SpanAttributes {
             ///     - `fr-FR`
             ///
             /// This value is intended to be taken from the Navigator API `navigator.language`.
+            @available(
+                *,
+                deprecated,
+                message:
+                    "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+            )
             public var language: SpanAttributeKey<String> { .init(name: OTelAttribute.browser.language) }
 
             /// `browser.mobile` **UNSTABLE**: A boolean that is true if the browser is running on a mobile device
@@ -67,6 +79,12 @@ extension SpanAttributes {
             /// - Type: boolean
             ///
             /// This value is intended to be taken from the [UA client hints API](https://wicg.github.io/ua-client-hints/#interface) (`navigator.userAgentData.mobile`). If unavailable, this attribute SHOULD be left unset.
+            @available(
+                *,
+                deprecated,
+                message:
+                    "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+            )
             public var mobile: SpanAttributeKey<Bool> { .init(name: OTelAttribute.browser.mobile) }
 
             /// `browser.platform` **UNSTABLE**: The platform on which the browser is running
@@ -80,6 +98,12 @@ extension SpanAttributes {
             ///
             /// This value is intended to be taken from the [UA client hints API](https://wicg.github.io/ua-client-hints/#interface) (`navigator.userAgentData.platform`). If unavailable, the legacy `navigator.platform` API SHOULD NOT be used instead and this attribute SHOULD be left unset in order for the values to be consistent.
             /// The list of possible values is defined in the [W3C User-Agent Client Hints specification](https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform). Note that some (but not all) of these values can overlap with values in the [`os.type` and `os.name` attributes](./os.md). However, for consistency, the values in the `browser.platform` attribute should capture the exact value that the user agent provides.
+            @available(
+                *,
+                deprecated,
+                message:
+                    "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+            )
             public var platform: SpanAttributeKey<String> { .init(name: OTelAttribute.browser.platform) }
         }
 
@@ -131,6 +155,12 @@ extension SpanAttributes {
                     /// - Stability: development
                     /// - Type: string
                     /// - Example: `https://www.example.com/search?q=OpenTelemetry#SemConv`
+                    @available(
+                        *,
+                        deprecated,
+                        message:
+                            "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+                    )
                     public var full: SpanAttributeKey<String> { .init(name: OTelAttribute.browser.document.url.full) }
                 }
             }
@@ -162,6 +192,12 @@ extension SpanAttributes {
                 /// - Stability: development
                 /// - Type: double
                 /// - Example: `0.2`
+                @available(
+                    *,
+                    deprecated,
+                    message:
+                        "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+                )
                 public var delta: SpanAttributeKey<Double> { .init(name: OTelAttribute.browser.webVital.delta) }
 
                 /// `browser.web_vital.id` **UNSTABLE**: A unique ID representing this particular metric instance.
@@ -169,6 +205,12 @@ extension SpanAttributes {
                 /// - Stability: development
                 /// - Type: string
                 /// - Example: `v3-1677874579383-6381583661209`
+                @available(
+                    *,
+                    deprecated,
+                    message:
+                        "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+                )
                 public var id: SpanAttributeKey<String> { .init(name: OTelAttribute.browser.webVital.id) }
 
                 /// `browser.web_vital.name` **UNSTABLE**: Name of the web vital.
@@ -182,6 +224,12 @@ extension SpanAttributes {
                 ///     - `ttfb`: Time to First Byte. See [ttfb](https://web.dev/articles/ttfb).
                 ///     - `fid`: First Input Delay. See [fid](https://web.dev/articles/fid).
                 /// - Example: `cls`
+                @available(
+                    *,
+                    deprecated,
+                    message:
+                        "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+                )
                 public var name: SpanAttributeKey<NameEnum> { .init(name: OTelAttribute.browser.webVital.name) }
 
                 public struct NameEnum: SpanAttributeConvertible, RawRepresentable, Sendable {
@@ -205,6 +253,12 @@ extension SpanAttributes {
                 ///     - `prerender`: Navigation to a page that was prerendered.
                 ///     - `restore`: Navigation restoring a page that was previously discarded by the browser.
                 /// - Example: `navigate`
+                @available(
+                    *,
+                    deprecated,
+                    message:
+                        "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+                )
                 public var navigationType: SpanAttributeKey<NavigationTypeEnum> {
                     .init(name: OTelAttribute.browser.webVital.navigationType)
                 }
@@ -227,6 +281,12 @@ extension SpanAttributes {
                 ///     - `needs-improvement`: The metric value is within the "needs improvement" threshold.
                 ///     - `poor`: The metric value is within the "poor" threshold.
                 /// - Example: `good`
+                @available(
+                    *,
+                    deprecated,
+                    message:
+                        "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+                )
                 public var rating: SpanAttributeKey<RatingEnum> { .init(name: OTelAttribute.browser.webVital.rating) }
 
                 public struct RatingEnum: SpanAttributeConvertible, RawRepresentable, Sendable {
@@ -244,6 +304,12 @@ extension SpanAttributes {
                 /// - Stability: development
                 /// - Type: double
                 /// - Example: `1.0`
+                @available(
+                    *,
+                    deprecated,
+                    message:
+                        "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+                )
                 public var value: SpanAttributeKey<Double> { .init(name: OTelAttribute.browser.webVital.value) }
             }
         }

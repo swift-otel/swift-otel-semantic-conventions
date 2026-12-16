@@ -237,7 +237,7 @@ extension OTelAttribute {
 
             /// `aws.ecs.container` namespace
             public enum container {
-                /// `aws.ecs.container.arn` **UNSTABLE**: The Amazon Resource Name (ARN) of an [ECS container instance](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_instances.html).
+                /// `aws.ecs.container.arn` **UNSTABLE**: The Amazon Resource Name (ARN) of an [ECS container](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-metadata-endpoint-v4-response.html).
                 ///
                 /// - Stability: development
                 /// - Type: string
@@ -291,7 +291,7 @@ extension OTelAttribute {
                 ///
                 /// - Stability: development
                 /// - Type: string
-                /// - Example: `arn:aws:ecs:us-west-2:123456789123:cluster/my-cluster`
+                /// - Example: `arn:aws:eks:us-west-2:123456789123:cluster/my-cluster`
                 public static let arn = "aws.eks.cluster.arn"
             }
         }
