@@ -384,7 +384,7 @@ extension SpanAttributes {
                 /// HTTP request method value SHOULD be "known" to the instrumentation.
                 /// By default, this convention defines "known" methods as the ones listed in [RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-methods),
                 /// the PATCH method defined in [RFC5789](https://www.rfc-editor.org/rfc/rfc5789.html)
-                /// and the QUERY method defined in [httpbis-safe-method-w-body](https://datatracker.ietf.org/doc/draft-ietf-httpbis-safe-method-w-body/?include_text=1).
+                /// and the QUERY method defined in [RFC10008](https://www.rfc-editor.org/rfc/rfc10008.html).
                 ///
                 /// If the HTTP request method is not known to instrumentation, it MUST set the `http.request.method` attribute to `_OTHER`.
                 ///
@@ -428,6 +428,8 @@ extension SpanAttributes {
                     public static let put = Self.init(rawValue: "PUT")
                     /// `TRACE`: TRACE method.
                     public static let trace = Self.init(rawValue: "TRACE")
+                    /// `QUERY`: QUERY method.
+                    public static let query = Self.init(rawValue: "QUERY")
                     /// `_OTHER`: Any HTTP method that the instrumentation has no prior knowledge of.
                     public static let other = Self.init(rawValue: "_OTHER")
                     public func toSpanAttribute() -> Tracing.SpanAttribute {

@@ -39,10 +39,9 @@ extension SpanAttributes {
         public struct NestedSpanAttributes: NestedSpanAttributesProtocol {
             public init() {}
 
-            #if Experimental
-            /// `service.criticality` **UNSTABLE**: The operational criticality of the service.
+            /// `service.criticality`: The operational criticality of the service.
             ///
-            /// - Stability: alpha
+            /// - Stability: stable
             /// - Type: enum
             ///     - `critical`: Service is business-critical; downtime directly impacts revenue, user experience, or core functionality.
             ///     - `high`: Service is important but has degradation tolerance or fallback mechanisms.
@@ -62,11 +61,18 @@ extension SpanAttributes {
                 public init(rawValue: String) {
                     self.rawValue = rawValue
                 }
+                /// `critical`: Service is business-critical; downtime directly impacts revenue, user experience, or core functionality.
+                public static let critical = Self.init(rawValue: "critical")
+                /// `high`: Service is important but has degradation tolerance or fallback mechanisms.
+                public static let high = Self.init(rawValue: "high")
+                /// `medium`: Service provides supplementary functionality; degradation has limited user impact.
+                public static let medium = Self.init(rawValue: "medium")
+                /// `low`: Service is non-essential to core operations; used for background tasks or internal tools.
+                public static let low = Self.init(rawValue: "low")
                 public func toSpanAttribute() -> Tracing.SpanAttribute {
                     .string(self.rawValue)
                 }
             }
-            #endif
 
             /// `service.name`: Logical name of the service.
             ///

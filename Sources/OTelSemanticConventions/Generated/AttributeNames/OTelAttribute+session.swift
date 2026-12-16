@@ -22,6 +22,12 @@ extension OTelAttribute {
         /// - Stability: development
         /// - Type: string
         /// - Example: `00112233-4455-6677-8899-aabbccddeeff`
+        @available(
+            *,
+            deprecated,
+            message:
+                "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+        )
         public static let id = "session.id"
 
         /// `session.previous_id` **UNSTABLE**: The previous `session.id` for this user, when known.
@@ -29,6 +35,12 @@ extension OTelAttribute {
         /// - Stability: development
         /// - Type: string
         /// - Example: `00112233-4455-6677-8899-aabbccddeeff`
+        @available(
+            *,
+            deprecated,
+            message:
+                "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+        )
         public static let previousId = "session.previous_id"
     }
     #endif

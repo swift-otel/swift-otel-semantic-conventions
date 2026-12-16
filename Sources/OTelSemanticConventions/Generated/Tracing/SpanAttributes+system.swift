@@ -245,7 +245,7 @@ extension SpanAttributes {
 
                 /// `system.memory.state` **UNSTABLE**: The memory state
                 ///
-                /// - Stability: development
+                /// - Stability: releaseCandidate
                 /// - Type: enum
                 ///     - `used`: Actual used virtual memory in bytes.
                 ///     - `available`: An estimate of how much memory is available for starting new applications, without causing swapping.

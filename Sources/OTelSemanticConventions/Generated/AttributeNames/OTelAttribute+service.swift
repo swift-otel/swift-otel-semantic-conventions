@@ -16,10 +16,9 @@
 extension OTelAttribute {
     /// `service` namespace
     public enum service {
-        #if Experimental
-        /// `service.criticality` **UNSTABLE**: The operational criticality of the service.
+        /// `service.criticality`: The operational criticality of the service.
         ///
-        /// - Stability: alpha
+        /// - Stability: stable
         /// - Type: enum
         ///     - `critical`: Service is business-critical; downtime directly impacts revenue, user experience, or core functionality.
         ///     - `high`: Service is important but has degradation tolerance or fallback mechanisms.
@@ -33,7 +32,6 @@ extension OTelAttribute {
         ///
         /// Application developers are encouraged to set `service.criticality` to express the operational importance of their services. Telemetry consumers MAY use this attribute to optimize telemetry collection or improve user experience.
         public static let criticality = "service.criticality"
-        #endif
 
         /// `service.name`: Logical name of the service.
         ///

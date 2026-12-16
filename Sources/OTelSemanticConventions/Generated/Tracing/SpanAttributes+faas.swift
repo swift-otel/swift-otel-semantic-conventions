@@ -40,10 +40,11 @@ extension SpanAttributes {
         public struct NestedSpanAttributes: NestedSpanAttributesProtocol {
             public init() {}
 
-            /// `faas.coldstart` **UNSTABLE**: A boolean that is true if the serverless function is executed for the first time (aka cold-start).
+            /// `faas.coldstart` **UNSTABLE**: Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start).
             ///
-            /// - Stability: development
+            /// - Stability: experimental
             /// - Type: boolean
+            @available(*, deprecated, renamed: "SpanAttributes.faas.invocation.coldStart")
             public var coldstart: SpanAttributeKey<Bool> { .init(name: OTelAttribute.faas.coldstart) }
 
             /// `faas.cron` **UNSTABLE**: A string containing the schedule period as [Cron Expression](https://docs.oracle.com/cd/E12058_01/doc/doc.1014/e12030/cron_expressions.htm).
@@ -55,12 +56,13 @@ extension SpanAttributes {
 
             /// `faas.instance` **UNSTABLE**: The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version.
             ///
-            /// - Stability: development
+            /// - Stability: experimental
             /// - Type: string
             /// - Example: `2021/06/28/[$LATEST]2f399eb14537447da05ab2a2e39309de`
             ///
             /// - **AWS Lambda:** Use the (full) log stream name.
-            public var instance: SpanAttributeKey<String> { .init(name: OTelAttribute.faas.instance) }
+            @available(*, deprecated, renamed: "SpanAttributes.faas.instance.id")
+            public var _instance: SpanAttributeKey<String> { .init(name: OTelAttribute.faas._instance) }
 
             /// `faas.invocation_id` **UNSTABLE**: The invocation ID of the current function invocation.
             ///
@@ -266,6 +268,38 @@ extension SpanAttributes {
             }
         }
 
+        /// `faas.instance` namespace
+        public var instance: InstanceAttributes {
+            get {
+                .init(attributes: self.attributes)
+            }
+            set {
+                self.attributes = newValue.attributes
+            }
+        }
+
+        @dynamicMemberLookup
+        public struct InstanceAttributes: SpanAttributeNamespace {
+            public var attributes: Tracing.SpanAttributes
+
+            public init(attributes: Tracing.SpanAttributes) {
+                self.attributes = attributes
+            }
+
+            public struct NestedSpanAttributes: NestedSpanAttributesProtocol {
+                public init() {}
+
+                /// `faas.instance.id` **UNSTABLE**: The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version.
+                ///
+                /// - Stability: development
+                /// - Type: string
+                /// - Example: `2021/06/28/[$LATEST]2f399eb14537447da05ab2a2e39309de`
+                ///
+                /// - **AWS Lambda:** Use the (full) log stream name.
+                public var id: SpanAttributeKey<String> { .init(name: OTelAttribute.faas.instance.id) }
+            }
+        }
+
         /// `faas.invocation` namespace
         public var invocation: InvocationAttributes {
             get {
@@ -286,6 +320,12 @@ extension SpanAttributes {
 
             public struct NestedSpanAttributes: NestedSpanAttributesProtocol {
                 public init() {}
+
+                /// `faas.invocation.cold_start` **UNSTABLE**: Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start).
+                ///
+                /// - Stability: development
+                /// - Type: boolean
+                public var coldStart: SpanAttributeKey<Bool> { .init(name: OTelAttribute.faas.invocation.coldStart) }
 
                 /// `faas.invocation.id` **UNSTABLE**: The invocation ID of the current function invocation.
                 ///

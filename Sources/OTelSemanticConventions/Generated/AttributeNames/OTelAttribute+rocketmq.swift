@@ -68,7 +68,7 @@ extension OTelAttribute {
             /// - Example: `tagA`
             public static let tag = "rocketmq.message.tag"
 
-            /// `rocketmq.message.type` **UNSTABLE**: Type of message.
+            /// `rocketmq.message.type` **UNSTABLE**: The [message type](https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155) as classified by RocketMQ.
             ///
             /// - Stability: development
             /// - Type: enum
@@ -76,6 +76,8 @@ extension OTelAttribute {
             ///     - `fifo`: FIFO message
             ///     - `delay`: Delay message
             ///     - `transaction`: Transaction message
+            ///     - `lite`: Lite message
+            ///     - `priority`: Priority message
             public static let `type` = "rocketmq.message.type"
         }
     }

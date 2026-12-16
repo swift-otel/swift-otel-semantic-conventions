@@ -550,7 +550,7 @@ extension SpanAttributes {
                     ///
                     /// - Stability: development
                     /// - Type: string
-                    /// - Example: `arn:aws:ecs:us-west-2:123456789123:cluster/my-cluster`
+                    /// - Example: `arn:aws:eks:us-west-2:123456789123:cluster/my-cluster`
                     public var arn: SpanAttributeKey<String> { .init(name: OTelAttribute.aws.eks.cluster.arn) }
                 }
             }

@@ -291,7 +291,7 @@ extension OTelAttribute {
                 ///
                 /// - Stability: development
                 /// - Type: string
-                /// - Example: `arn:aws:ecs:us-west-2:123456789123:cluster/my-cluster`
+                /// - Example: `arn:aws:eks:us-west-2:123456789123:cluster/my-cluster`
                 public static let arn = "aws.eks.cluster.arn"
             }
         }

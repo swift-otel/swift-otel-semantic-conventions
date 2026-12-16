@@ -64,6 +64,12 @@ extension SpanAttributes {
             /// > Any instrumentation providing this identifier MUST implement it as an opt-in feature.
             /// >
             /// > See [`app.installation.id`](/docs/registry/attributes/app.md#app-installation-id) for a more privacy-preserving alternative.
+            @available(
+                *,
+                deprecated,
+                message:
+                    "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+            )
             public var id: SpanAttributeKey<String> { .init(name: OTelAttribute.device.id) }
 
             /// `device.manufacturer` **UNSTABLE**: The name of the device manufacturer
@@ -75,6 +81,12 @@ extension SpanAttributes {
             ///     - `Samsung`
             ///
             /// The Android OS provides this field via [Build](https://developer.android.com/reference/android/os/Build#MANUFACTURER). iOS apps SHOULD hardcode the value `Apple`.
+            @available(
+                *,
+                deprecated,
+                message:
+                    "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+            )
             public var manufacturer: SpanAttributeKey<String> { .init(name: OTelAttribute.device.manufacturer) }
         }
 
@@ -108,6 +120,12 @@ extension SpanAttributes {
                 ///     - `SM-G920F`
                 ///
                 /// It's recommended this value represents a machine-readable version of the model identifier rather than the market or consumer-friendly name of the device.
+                @available(
+                    *,
+                    deprecated,
+                    message:
+                        "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+                )
                 public var identifier: SpanAttributeKey<String> { .init(name: OTelAttribute.device.model.identifier) }
 
                 /// `device.model.name` **UNSTABLE**: The marketing name for the device model
@@ -119,6 +137,12 @@ extension SpanAttributes {
                 ///     - `Samsung Galaxy S6`
                 ///
                 /// It's recommended this value represents a human-readable version of the device model rather than a machine-readable alternative.
+                @available(
+                    *,
+                    deprecated,
+                    message:
+                        "Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side)."
+                )
                 public var name: SpanAttributeKey<String> { .init(name: OTelAttribute.device.model.name) }
             }
         }

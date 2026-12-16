@@ -41,6 +41,38 @@ extension SpanAttributes {
             public init() {}
         }
 
+        /// `rabbitmq.cluster` namespace
+        public var cluster: ClusterAttributes {
+            get {
+                .init(attributes: self.attributes)
+            }
+            set {
+                self.attributes = newValue.attributes
+            }
+        }
+
+        @dynamicMemberLookup
+        public struct ClusterAttributes: SpanAttributeNamespace {
+            public var attributes: Tracing.SpanAttributes
+
+            public init(attributes: Tracing.SpanAttributes) {
+                self.attributes = attributes
+            }
+
+            public struct NestedSpanAttributes: NestedSpanAttributesProtocol {
+                public init() {}
+
+                /// `rabbitmq.cluster.name` **UNSTABLE**: The RabbitMQ cluster name, obtained from the broker metadata exposed through the RabbitMQ client API.
+                ///
+                /// - Stability: development
+                /// - Type: string
+                /// - Example: `my-rabbitmq-cluster`
+                ///
+                /// RabbitMQ derives the default [cluster name](https://www.rabbitmq.com/docs/configure#cluster-name) from the first node in the cluster.
+                public var name: SpanAttributeKey<String> { .init(name: OTelAttribute.rabbitmq.cluster.name) }
+            }
+        }
+
         /// `rabbitmq.destination` namespace
         public var destination: DestinationAttributes {
             get {
@@ -102,6 +134,40 @@ extension SpanAttributes {
                 public var deliveryTag: SpanAttributeKey<Int> {
                     .init(name: OTelAttribute.rabbitmq.message.deliveryTag)
                 }
+            }
+        }
+
+        /// `rabbitmq.vhost` namespace
+        public var vhost: VhostAttributes {
+            get {
+                .init(attributes: self.attributes)
+            }
+            set {
+                self.attributes = newValue.attributes
+            }
+        }
+
+        @dynamicMemberLookup
+        public struct VhostAttributes: SpanAttributeNamespace {
+            public var attributes: Tracing.SpanAttributes
+
+            public init(attributes: Tracing.SpanAttributes) {
+                self.attributes = attributes
+            }
+
+            public struct NestedSpanAttributes: NestedSpanAttributesProtocol {
+                public init() {}
+
+                /// `rabbitmq.vhost.name` **UNSTABLE**: The name of the RabbitMQ virtual host that the messaging operation is scoped to.
+                ///
+                /// - Stability: development
+                /// - Type: string
+                /// - Examples:
+                ///     - `/`
+                ///     - `my-vhost`
+                ///
+                /// RabbitMQ [virtual hosts](https://www.rabbitmq.com/docs/vhosts) provide logical grouping and separation of resources (exchanges, queues, bindings) within a single broker or cluster.
+                public var name: SpanAttributeKey<String> { .init(name: OTelAttribute.rabbitmq.vhost.name) }
             }
         }
     }

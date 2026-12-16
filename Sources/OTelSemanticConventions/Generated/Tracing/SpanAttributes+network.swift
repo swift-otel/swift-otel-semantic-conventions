@@ -39,24 +39,50 @@ extension SpanAttributes {
         public struct NestedSpanAttributes: NestedSpanAttributesProtocol {
             public init() {}
 
-            /// `network.transport`: [OSI transport layer](https://wikipedia.org/wiki/Transport_layer) or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication).
+            /// `network.transport`: [OSI transport layer](https://wikipedia.org/wiki/Transport_layer), [IANA protocol number](https://www.iana.org/assignments/protocol-numbers) keyword for IP packets, or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication).
             ///
             /// - Stability: stable
             /// - Type: enum
-            ///     - `tcp`: TCP
-            ///     - `udp`: UDP
-            ///     - `pipe`: Named or anonymous pipe.
+            ///     - `icmp`: ICMP (IANA protocol 1)
+            ///     - `igmp`: IGMP (IANA protocol 2)
+            ///     - `ipv4`: IPv4 encapsulation / IP-in-IP (IANA protocol 4).
+            ///     - `tcp`: TCP (IANA protocol 6)
+            ///     - `udp`: UDP (IANA protocol 17)
+            ///     - `dccp`: DCCP (IANA protocol 33)
+            ///     - `ipv6`: IPv6 encapsulation (IANA protocol 41).
+            ///     - `gre`: GRE (IANA protocol 47)
+            ///     - `esp`: IPsec ESP (IANA protocol 50)
+            ///     - `ah`: IPsec AH (IANA protocol 51)
+            ///     - `ipv6-icmp`: ICMPv6 (IANA protocol 58, keyword IPv6-ICMP)
+            ///     - `eigrp`: EIGRP (IANA protocol 88)
+            ///     - `ospfigp`: OSPF (IANA protocol 89, keyword OSPFIGP)
+            ///     - `pim`: PIM (IANA protocol 103)
+            ///     - `vrrp`: VRRP (IANA protocol 112)
+            ///     - `sctp`: SCTP (IANA protocol 132)
+            ///     - `pipe`: Named or anonymous pipe. Not IANA protocol 131 (Private IP Encapsulation within IP).
             ///     - `unix`: UNIX domain socket
-            ///     - `quic`: QUIC
+            ///     - `quic`: QUIC transport protocol. Not an IANA protocol number; QUIC typically runs over UDP.
             /// - Examples:
             ///     - `tcp`
             ///     - `udp`
+            ///     - `icmp`
             ///
             /// The value SHOULD be normalized to lowercase.
+            ///
+            /// For IP packets, well-known values are IANA protocol-number
+            /// keywords, lowercased
+            /// ([Assigned Internet Protocol Numbers](https://www.iana.org/assignments/protocol-numbers))
+            /// from the IPv4 `Protocol` or IPv6 `Next Header` field. `ipv4` and
+            /// `ipv6` mean IP-in-IP encapsulation, not `network.type`. `pipe`,
+            /// `unix`, and `quic` are not IANA protocol numbers.
             ///
             /// Consider always setting the transport when setting a port number, since
             /// a port number is ambiguous without knowing the transport. For example
             /// different processes could be listening on TCP port 12345 and UDP port 12345.
+            ///
+            /// If the instrumentation unwraps IP-in-IP, GRE, or ESP, it SHOULD set
+            /// `network.transport` to the inner protocol. Otherwise it MAY emit
+            /// `ipv4`, `ipv6`, `gre`, or `esp`.
             public var transport: SpanAttributeKey<TransportEnum> { .init(name: OTelAttribute.network.transport) }
 
             public struct TransportEnum: SpanAttributeConvertible, RawRepresentable, Sendable {
@@ -64,32 +90,54 @@ extension SpanAttributes {
                 public init(rawValue: String) {
                     self.rawValue = rawValue
                 }
-                /// `tcp`: TCP
+                /// `tcp`: TCP (IANA protocol 6)
                 public static let tcp = Self.init(rawValue: "tcp")
-                /// `udp`: UDP
+                /// `udp`: UDP (IANA protocol 17)
                 public static let udp = Self.init(rawValue: "udp")
-                /// `pipe`: Named or anonymous pipe.
+                /// `pipe`: Named or anonymous pipe. Not IANA protocol 131 (Private IP Encapsulation within IP).
                 public static let pipe = Self.init(rawValue: "pipe")
                 /// `unix`: UNIX domain socket
                 public static let unix = Self.init(rawValue: "unix")
-                /// `quic`: QUIC
+                /// `quic`: QUIC transport protocol. Not an IANA protocol number; QUIC typically runs over UDP.
                 public static let quic = Self.init(rawValue: "quic")
                 public func toSpanAttribute() -> Tracing.SpanAttribute {
                     .string(self.rawValue)
                 }
             }
 
-            /// `network.type`: [OSI network layer](https://wikipedia.org/wiki/Network_layer) or non-OSI equivalent.
+            /// `network.type`: [EtherType](https://wikipedia.org/wiki/EtherType) of the observed frame, or [OSI network layer](https://wikipedia.org/wiki/Network_layer) / non-OSI equivalent for non-Ethernet networks.
             ///
             /// - Stability: stable
             /// - Type: enum
-            ///     - `ipv4`: IPv4
-            ///     - `ipv6`: IPv6
+            ///     - `ipv4`: IPv4 (EtherType 0x0800)
+            ///     - `arp`: Address Resolution Protocol (ARP). EtherType 0x0806.
+            ///     - `ethernet`: Transparent Ethernet Bridging. EtherType 0x6558.
+            ///     - `vlan`: IEEE 802.1Q Customer VLAN Tag (C-Tag). EtherType 0x8100.
+            ///     - `ipv6`: IPv6 (EtherType 0x86DD)
+            ///     - `qinq`: IEEE 802.1ad / 802.1Q Service VLAN Tag (S-Tag). EtherType 0x88A8.
+            ///     - `macsec`: IEEE 802.1AE MACsec. EtherType 0x88E5.
+            ///     - `pbb`: Provider Backbone Bridging instance tag. EtherType 0x88E7.
+            ///     - `mvrp`: Multiple VLAN Registration Protocol (MVRP). EtherType 0x88F5.
+            ///     - `fcoe`: Fibre Channel over Ethernet (FCoE). EtherType 0x8906.
+            ///     - `roce`: RDMA over Converged Ethernet (RoCE). EtherType 0x8915.
+            ///     - `loopback`: Loopback. EtherType 0x9000.
             /// - Examples:
             ///     - `ipv4`
             ///     - `ipv6`
+            ///     - `arp`
             ///
             /// The value SHOULD be normalized to lowercase.
+            ///
+            /// Well-known values are IEEE 802 EtherTypes. See
+            /// [IANA IEEE 802 Numbers](https://www.iana.org/assignments/ieee-802-numbers#ieee-802-numbers-1).
+            /// An EtherType may name an L2 encapsulation (`vlan`) or an L3 payload
+            /// (`ipv4`).
+            ///
+            /// If the instrumentation unwraps L2 encapsulations (`vlan`, `qinq`,
+            /// `macsec`, `pbb`), it SHOULD set `network.type` to the inner EtherType.
+            /// Otherwise it MAY emit the encapsulation type.
+            ///
+            /// `ipv4` and `ipv6` here are EtherTypes, not IANA protocol numbers.
             public var `type`: SpanAttributeKey<TypeEnum> { .init(name: OTelAttribute.network.`type`) }
 
             public struct TypeEnum: SpanAttributeConvertible, RawRepresentable, Sendable {
@@ -97,9 +145,9 @@ extension SpanAttributes {
                 public init(rawValue: String) {
                     self.rawValue = rawValue
                 }
-                /// `ipv4`: IPv4
+                /// `ipv4`: IPv4 (EtherType 0x0800)
                 public static let ipv4 = Self.init(rawValue: "ipv4")
-                /// `ipv6`: IPv6
+                /// `ipv6`: IPv6 (EtherType 0x86DD)
                 public static let ipv6 = Self.init(rawValue: "ipv6")
                 public func toSpanAttribute() -> Tracing.SpanAttribute {
                     .string(self.rawValue)

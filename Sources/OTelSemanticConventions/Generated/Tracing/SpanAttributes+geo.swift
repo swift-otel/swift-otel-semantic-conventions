@@ -124,6 +124,41 @@ extension SpanAttributes {
             }
         }
 
+        /// `geo.geoname` namespace
+        public var geoname: GeonameAttributes {
+            get {
+                .init(attributes: self.attributes)
+            }
+            set {
+                self.attributes = newValue.attributes
+            }
+        }
+
+        @dynamicMemberLookup
+        public struct GeonameAttributes: SpanAttributeNamespace {
+            public var attributes: Tracing.SpanAttributes
+
+            public init(attributes: Tracing.SpanAttributes) {
+                self.attributes = attributes
+            }
+
+            public struct NestedSpanAttributes: NestedSpanAttributesProtocol {
+                public init() {}
+
+                /// `geo.geoname.id` **UNSTABLE**: The identifier assigned by the [GeoNames](https://www.geonames.org/) database to the geographic feature associated with the location.
+                ///
+                /// - Stability: development
+                /// - Type: int
+                /// - Example: `3020251`
+                ///
+                /// The value is the integer record identifier from the [GeoNames database](https://download.geonames.org/export/dump/readme.txt).
+                /// If the identifier is unknown, the attribute SHOULD NOT be set.
+                /// The identifier describes a geographic feature, such as a city, region, or country,
+                /// and does not establish the exact physical location of a device or IP address.
+                public var id: SpanAttributeKey<Int> { .init(name: OTelAttribute.geo.geoname.id) }
+            }
+        }
+
         /// `geo.locality` namespace
         public var locality: LocalityAttributes {
             get {

@@ -49,9 +49,9 @@ This document defines attributes that represents an occurrence of a lifecycle tr
     }
 }
 
-## Application Attributes
+## Application Attributes (Moved)
 
-Describes attributes related to client-side applications (e.g. web apps or mobile apps).
+Application attributes have moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 
 @TabNavigator {
     @Tab("Span Attributes") {
@@ -538,9 +538,9 @@ This group describes attributes specific to Azure Service Bus.
     }
 }
 
-## Browser Attributes
+## Browser Attributes (Moved)
 
-The web browser attributes
+Browser attributes have moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).
 
 @TabNavigator {
     @Tab("Span Attributes") {
@@ -1333,13 +1333,13 @@ FaaS attributes
 @TabNavigator {
     @Tab("Span Attributes") {
         @Links(visualStyle: list) {
-            - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/coldstart``
             - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/cron``
             - ``Tracing/SpanAttributes/FaasAttributes/DocumentAttributes/NestedSpanAttributes/collection``
             - ``Tracing/SpanAttributes/FaasAttributes/DocumentAttributes/NestedSpanAttributes/name``
             - ``Tracing/SpanAttributes/FaasAttributes/DocumentAttributes/NestedSpanAttributes/operation``
             - ``Tracing/SpanAttributes/FaasAttributes/DocumentAttributes/NestedSpanAttributes/time``
-            - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/instance``
+            - ``Tracing/SpanAttributes/FaasAttributes/InstanceAttributes/NestedSpanAttributes/id``
+            - ``Tracing/SpanAttributes/FaasAttributes/InvocationAttributes/NestedSpanAttributes/coldStart``
             - ``Tracing/SpanAttributes/FaasAttributes/InvocationAttributes/NestedSpanAttributes/id``
             - ``Tracing/SpanAttributes/FaasAttributes/InvocationAttributes/NestedSpanAttributes/startTime``
             - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/invokedName``
@@ -1353,13 +1353,13 @@ FaaS attributes
     }
     @Tab("String Constants") {
         @Links(visualStyle: list) {
-            - ``OTelAttribute/faas/coldstart``
             - ``OTelAttribute/faas/cron``
             - ``OTelAttribute/faas/document/collection``
             - ``OTelAttribute/faas/document/name``
             - ``OTelAttribute/faas/document/operation``
             - ``OTelAttribute/faas/document/time``
-            - ``OTelAttribute/faas/instance``
+            - ``OTelAttribute/faas/instance/id``
+            - ``OTelAttribute/faas/invocation/coldStart``
             - ``OTelAttribute/faas/invocation/id``
             - ``OTelAttribute/faas/invocation/startTime``
             - ``OTelAttribute/faas/invokedName``
@@ -1379,12 +1379,16 @@ Deprecated FaaS attributes
 @TabNavigator {
     @Tab("Span Attributes") {
         @Links(visualStyle: list) {
+            - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/coldstart``
+            - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/_instance``
             - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/invocationId``
             - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/time``
         }
     }
     @Tab("String Constants") {
         @Links(visualStyle: list) {
+            - ``OTelAttribute/faas/coldstart``
+            - ``OTelAttribute/faas/_instance``
             - ``OTelAttribute/faas/invocationId``
             - ``OTelAttribute/faas/time``
         }
@@ -1842,6 +1846,7 @@ Note: Geo attributes are typically used under another namespace, such as client.
         @Links(visualStyle: list) {
             - ``Tracing/SpanAttributes/GeoAttributes/ContinentAttributes/NestedSpanAttributes/code``
             - ``Tracing/SpanAttributes/GeoAttributes/CountryAttributes/NestedSpanAttributes/isoCode``
+            - ``Tracing/SpanAttributes/GeoAttributes/GeonameAttributes/NestedSpanAttributes/id``
             - ``Tracing/SpanAttributes/GeoAttributes/LocalityAttributes/NestedSpanAttributes/name``
             - ``Tracing/SpanAttributes/GeoAttributes/LocationAttributes/NestedSpanAttributes/lat``
             - ``Tracing/SpanAttributes/GeoAttributes/LocationAttributes/NestedSpanAttributes/lon``
@@ -1853,6 +1858,7 @@ Note: Geo attributes are typically used under another namespace, such as client.
         @Links(visualStyle: list) {
             - ``OTelAttribute/geo/continent/code``
             - ``OTelAttribute/geo/country/isoCode``
+            - ``OTelAttribute/geo/geoname/id``
             - ``OTelAttribute/geo/locality/name``
             - ``OTelAttribute/geo/location/lat``
             - ``OTelAttribute/geo/location/lon``
@@ -2203,11 +2209,13 @@ Kubernetes resource attributes.
             - ``Tracing/SpanAttributes/K8sAttributes/DeploymentAttributes/label``
             - ``Tracing/SpanAttributes/K8sAttributes/DeploymentAttributes/NestedSpanAttributes/name``
             - ``Tracing/SpanAttributes/K8sAttributes/DeploymentAttributes/NestedSpanAttributes/uid``
+            - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/annotation``
+            - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/label``
             - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/MetricAttributes/NestedSpanAttributes/type``
             - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/NestedSpanAttributes/name``
-            - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/apiVersion``
-            - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/kind``
-            - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/name``
+            - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaleTargetRefAttributes/NestedSpanAttributes/apiVersion``
+            - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaleTargetRefAttributes/NestedSpanAttributes/kind``
+            - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaleTargetRefAttributes/NestedSpanAttributes/name``
             - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/NestedSpanAttributes/uid``
             - ``Tracing/SpanAttributes/K8sAttributes/HugepageAttributes/NestedSpanAttributes/size``
             - ``Tracing/SpanAttributes/K8sAttributes/JobAttributes/annotation``
@@ -2230,6 +2238,7 @@ Kubernetes resource attributes.
             - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeAttributes/NestedSpanAttributes/name``
             - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeAttributes/NestedSpanAttributes/reclaimPolicy``
             - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeAttributes/StatusAttributes/NestedSpanAttributes/phase``
+            - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeAttributes/NestedSpanAttributes/type``
             - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeAttributes/NestedSpanAttributes/uid``
             - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeclaimAttributes/annotation``
             - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeclaimAttributes/label``
@@ -2245,6 +2254,8 @@ Kubernetes resource attributes.
             - ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/StatusAttributes/NestedSpanAttributes/phase``
             - ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/StatusAttributes/NestedSpanAttributes/reason``
             - ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/NestedSpanAttributes/uid``
+            - ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/VolumeAttributes/NestedSpanAttributes/name``
+            - ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/VolumeAttributes/NestedSpanAttributes/type``
             - ``Tracing/SpanAttributes/K8sAttributes/ReplicasetAttributes/annotation``
             - ``Tracing/SpanAttributes/K8sAttributes/ReplicasetAttributes/label``
             - ``Tracing/SpanAttributes/K8sAttributes/ReplicasetAttributes/NestedSpanAttributes/name``
@@ -2270,8 +2281,6 @@ Kubernetes resource attributes.
             - ``Tracing/SpanAttributes/K8sAttributes/StatefulsetAttributes/NestedSpanAttributes/name``
             - ``Tracing/SpanAttributes/K8sAttributes/StatefulsetAttributes/NestedSpanAttributes/uid``
             - ``Tracing/SpanAttributes/K8sAttributes/StorageclassAttributes/NestedSpanAttributes/name``
-            - ``Tracing/SpanAttributes/K8sAttributes/VolumeAttributes/NestedSpanAttributes/name``
-            - ``Tracing/SpanAttributes/K8sAttributes/VolumeAttributes/NestedSpanAttributes/type``
         }
     }
     @Tab("String Constants") {
@@ -2296,11 +2305,13 @@ Kubernetes resource attributes.
             - ``OTelAttribute/k8s/deployment/label``
             - ``OTelAttribute/k8s/deployment/name``
             - ``OTelAttribute/k8s/deployment/uid``
+            - ``OTelAttribute/k8s/hpa/annotation``
+            - ``OTelAttribute/k8s/hpa/label``
             - ``OTelAttribute/k8s/hpa/metric/type``
             - ``OTelAttribute/k8s/hpa/name``
-            - ``OTelAttribute/k8s/hpa/scaletargetref/apiVersion``
-            - ``OTelAttribute/k8s/hpa/scaletargetref/kind``
-            - ``OTelAttribute/k8s/hpa/scaletargetref/name``
+            - ``OTelAttribute/k8s/hpa/scaleTargetRef/apiVersion``
+            - ``OTelAttribute/k8s/hpa/scaleTargetRef/kind``
+            - ``OTelAttribute/k8s/hpa/scaleTargetRef/name``
             - ``OTelAttribute/k8s/hpa/uid``
             - ``OTelAttribute/k8s/hugepage/size``
             - ``OTelAttribute/k8s/job/annotation``
@@ -2323,6 +2334,7 @@ Kubernetes resource attributes.
             - ``OTelAttribute/k8s/persistentvolume/name``
             - ``OTelAttribute/k8s/persistentvolume/reclaimPolicy``
             - ``OTelAttribute/k8s/persistentvolume/status/phase``
+            - ``OTelAttribute/k8s/persistentvolume/type``
             - ``OTelAttribute/k8s/persistentvolume/uid``
             - ``OTelAttribute/k8s/persistentvolumeclaim/annotation``
             - ``OTelAttribute/k8s/persistentvolumeclaim/label``
@@ -2338,6 +2350,8 @@ Kubernetes resource attributes.
             - ``OTelAttribute/k8s/pod/status/phase``
             - ``OTelAttribute/k8s/pod/status/reason``
             - ``OTelAttribute/k8s/pod/uid``
+            - ``OTelAttribute/k8s/pod/volume/name``
+            - ``OTelAttribute/k8s/pod/volume/type``
             - ``OTelAttribute/k8s/replicaset/annotation``
             - ``OTelAttribute/k8s/replicaset/label``
             - ``OTelAttribute/k8s/replicaset/name``
@@ -2363,8 +2377,6 @@ Kubernetes resource attributes.
             - ``OTelAttribute/k8s/statefulset/name``
             - ``OTelAttribute/k8s/statefulset/uid``
             - ``OTelAttribute/k8s/storageclass/name``
-            - ``OTelAttribute/k8s/volume/name``
-            - ``OTelAttribute/k8s/volume/type``
         }
     }
 }
@@ -2375,12 +2387,22 @@ Describes deprecated K8s attributes.
 @TabNavigator {
     @Tab("Span Attributes") {
         @Links(visualStyle: list) {
+            - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/apiVersion``
+            - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/kind``
+            - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/name``
             - ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/labels``
+            - ``Tracing/SpanAttributes/K8sAttributes/VolumeAttributes/NestedSpanAttributes/name``
+            - ``Tracing/SpanAttributes/K8sAttributes/VolumeAttributes/NestedSpanAttributes/type``
         }
     }
     @Tab("String Constants") {
         @Links(visualStyle: list) {
+            - ``OTelAttribute/k8s/hpa/scaletargetref/apiVersion``
+            - ``OTelAttribute/k8s/hpa/scaletargetref/kind``
+            - ``OTelAttribute/k8s/hpa/scaletargetref/name``
             - ``OTelAttribute/k8s/pod/labels``
+            - ``OTelAttribute/k8s/volume/name``
+            - ``OTelAttribute/k8s/volume/type``
         }
     }
 }
@@ -3198,14 +3220,18 @@ This group describes attributes specific to RabbitMQ.
 @TabNavigator {
     @Tab("Span Attributes") {
         @Links(visualStyle: list) {
+            - ``Tracing/SpanAttributes/RabbitmqAttributes/ClusterAttributes/NestedSpanAttributes/name``
             - ``Tracing/SpanAttributes/RabbitmqAttributes/DestinationAttributes/NestedSpanAttributes/routingKey``
             - ``Tracing/SpanAttributes/RabbitmqAttributes/MessageAttributes/NestedSpanAttributes/deliveryTag``
+            - ``Tracing/SpanAttributes/RabbitmqAttributes/VhostAttributes/NestedSpanAttributes/name``
         }
     }
     @Tab("String Constants") {
         @Links(visualStyle: list) {
+            - ``OTelAttribute/rabbitmq/cluster/name``
             - ``OTelAttribute/rabbitmq/destination/routingKey``
             - ``OTelAttribute/rabbitmq/message/deliveryTag``
+            - ``OTelAttribute/rabbitmq/vhost/name``
         }
     }
 }
@@ -3969,7 +3995,7 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``Tracing/SpanAttributes/AndroidAttributes/NestedSpanAttributes/state``
 - ``OTelAttribute/android/state``
 
-### Application Attributes
+### Application Attributes (Moved)
 
 - ``Tracing/SpanAttributes/AppAttributes/NestedSpanAttributes/buildId``
 - ``Tracing/SpanAttributes/AppAttributes/CrashAttributes/NestedSpanAttributes/id``
@@ -4206,7 +4232,7 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``OTelAttribute/azure/servicebus/message/deliveryCount``
 - ``OTelAttribute/azure/servicebus/message/enqueuedTime``
 
-### Browser Attributes
+### Browser Attributes (Moved)
 
 - ``Tracing/SpanAttributes/BrowserAttributes/NestedSpanAttributes/brands``
 - ``Tracing/SpanAttributes/BrowserAttributes/DocumentAttributes/UrlAttributes/NestedSpanAttributes/full``
@@ -4644,13 +4670,13 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 
 ### Function as a Service Attributes
 
-- ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/coldstart``
 - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/cron``
 - ``Tracing/SpanAttributes/FaasAttributes/DocumentAttributes/NestedSpanAttributes/collection``
 - ``Tracing/SpanAttributes/FaasAttributes/DocumentAttributes/NestedSpanAttributes/name``
 - ``Tracing/SpanAttributes/FaasAttributes/DocumentAttributes/NestedSpanAttributes/operation``
 - ``Tracing/SpanAttributes/FaasAttributes/DocumentAttributes/NestedSpanAttributes/time``
-- ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/instance``
+- ``Tracing/SpanAttributes/FaasAttributes/InstanceAttributes/NestedSpanAttributes/id``
+- ``Tracing/SpanAttributes/FaasAttributes/InvocationAttributes/NestedSpanAttributes/coldStart``
 - ``Tracing/SpanAttributes/FaasAttributes/InvocationAttributes/NestedSpanAttributes/id``
 - ``Tracing/SpanAttributes/FaasAttributes/InvocationAttributes/NestedSpanAttributes/startTime``
 - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/invokedName``
@@ -4660,13 +4686,13 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/name``
 - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/trigger``
 - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/version``
-- ``OTelAttribute/faas/coldstart``
 - ``OTelAttribute/faas/cron``
 - ``OTelAttribute/faas/document/collection``
 - ``OTelAttribute/faas/document/name``
 - ``OTelAttribute/faas/document/operation``
 - ``OTelAttribute/faas/document/time``
-- ``OTelAttribute/faas/instance``
+- ``OTelAttribute/faas/instance/id``
+- ``OTelAttribute/faas/invocation/coldStart``
 - ``OTelAttribute/faas/invocation/id``
 - ``OTelAttribute/faas/invocation/startTime``
 - ``OTelAttribute/faas/invokedName``
@@ -4679,8 +4705,12 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 
 ### Deprecated Function as a Service Attributes
 
+- ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/coldstart``
+- ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/_instance``
 - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/invocationId``
 - ``Tracing/SpanAttributes/FaasAttributes/NestedSpanAttributes/time``
+- ``OTelAttribute/faas/coldstart``
+- ``OTelAttribute/faas/_instance``
 - ``OTelAttribute/faas/invocationId``
 - ``OTelAttribute/faas/time``
 
@@ -4977,6 +5007,7 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 
 - ``Tracing/SpanAttributes/GeoAttributes/ContinentAttributes/NestedSpanAttributes/code``
 - ``Tracing/SpanAttributes/GeoAttributes/CountryAttributes/NestedSpanAttributes/isoCode``
+- ``Tracing/SpanAttributes/GeoAttributes/GeonameAttributes/NestedSpanAttributes/id``
 - ``Tracing/SpanAttributes/GeoAttributes/LocalityAttributes/NestedSpanAttributes/name``
 - ``Tracing/SpanAttributes/GeoAttributes/LocationAttributes/NestedSpanAttributes/lat``
 - ``Tracing/SpanAttributes/GeoAttributes/LocationAttributes/NestedSpanAttributes/lon``
@@ -4984,6 +5015,7 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``Tracing/SpanAttributes/GeoAttributes/RegionAttributes/NestedSpanAttributes/isoCode``
 - ``OTelAttribute/geo/continent/code``
 - ``OTelAttribute/geo/country/isoCode``
+- ``OTelAttribute/geo/geoname/id``
 - ``OTelAttribute/geo/locality/name``
 - ``OTelAttribute/geo/location/lat``
 - ``OTelAttribute/geo/location/lon``
@@ -5210,11 +5242,13 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``Tracing/SpanAttributes/K8sAttributes/DeploymentAttributes/label``
 - ``Tracing/SpanAttributes/K8sAttributes/DeploymentAttributes/NestedSpanAttributes/name``
 - ``Tracing/SpanAttributes/K8sAttributes/DeploymentAttributes/NestedSpanAttributes/uid``
+- ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/annotation``
+- ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/label``
 - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/MetricAttributes/NestedSpanAttributes/type``
 - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/NestedSpanAttributes/name``
-- ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/apiVersion``
-- ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/kind``
-- ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/name``
+- ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaleTargetRefAttributes/NestedSpanAttributes/apiVersion``
+- ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaleTargetRefAttributes/NestedSpanAttributes/kind``
+- ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaleTargetRefAttributes/NestedSpanAttributes/name``
 - ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/NestedSpanAttributes/uid``
 - ``Tracing/SpanAttributes/K8sAttributes/HugepageAttributes/NestedSpanAttributes/size``
 - ``Tracing/SpanAttributes/K8sAttributes/JobAttributes/annotation``
@@ -5237,6 +5271,7 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeAttributes/NestedSpanAttributes/name``
 - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeAttributes/NestedSpanAttributes/reclaimPolicy``
 - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeAttributes/StatusAttributes/NestedSpanAttributes/phase``
+- ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeAttributes/NestedSpanAttributes/type``
 - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeAttributes/NestedSpanAttributes/uid``
 - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeclaimAttributes/annotation``
 - ``Tracing/SpanAttributes/K8sAttributes/PersistentvolumeclaimAttributes/label``
@@ -5252,6 +5287,8 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/StatusAttributes/NestedSpanAttributes/phase``
 - ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/StatusAttributes/NestedSpanAttributes/reason``
 - ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/NestedSpanAttributes/uid``
+- ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/VolumeAttributes/NestedSpanAttributes/name``
+- ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/VolumeAttributes/NestedSpanAttributes/type``
 - ``Tracing/SpanAttributes/K8sAttributes/ReplicasetAttributes/annotation``
 - ``Tracing/SpanAttributes/K8sAttributes/ReplicasetAttributes/label``
 - ``Tracing/SpanAttributes/K8sAttributes/ReplicasetAttributes/NestedSpanAttributes/name``
@@ -5277,8 +5314,6 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``Tracing/SpanAttributes/K8sAttributes/StatefulsetAttributes/NestedSpanAttributes/name``
 - ``Tracing/SpanAttributes/K8sAttributes/StatefulsetAttributes/NestedSpanAttributes/uid``
 - ``Tracing/SpanAttributes/K8sAttributes/StorageclassAttributes/NestedSpanAttributes/name``
-- ``Tracing/SpanAttributes/K8sAttributes/VolumeAttributes/NestedSpanAttributes/name``
-- ``Tracing/SpanAttributes/K8sAttributes/VolumeAttributes/NestedSpanAttributes/type``
 - ``OTelAttribute/k8s/cluster/name``
 - ``OTelAttribute/k8s/cluster/uid``
 - ``OTelAttribute/k8s/container/ephemeralStorage/fsType``
@@ -5299,11 +5334,13 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``OTelAttribute/k8s/deployment/label``
 - ``OTelAttribute/k8s/deployment/name``
 - ``OTelAttribute/k8s/deployment/uid``
+- ``OTelAttribute/k8s/hpa/annotation``
+- ``OTelAttribute/k8s/hpa/label``
 - ``OTelAttribute/k8s/hpa/metric/type``
 - ``OTelAttribute/k8s/hpa/name``
-- ``OTelAttribute/k8s/hpa/scaletargetref/apiVersion``
-- ``OTelAttribute/k8s/hpa/scaletargetref/kind``
-- ``OTelAttribute/k8s/hpa/scaletargetref/name``
+- ``OTelAttribute/k8s/hpa/scaleTargetRef/apiVersion``
+- ``OTelAttribute/k8s/hpa/scaleTargetRef/kind``
+- ``OTelAttribute/k8s/hpa/scaleTargetRef/name``
 - ``OTelAttribute/k8s/hpa/uid``
 - ``OTelAttribute/k8s/hugepage/size``
 - ``OTelAttribute/k8s/job/annotation``
@@ -5326,6 +5363,7 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``OTelAttribute/k8s/persistentvolume/name``
 - ``OTelAttribute/k8s/persistentvolume/reclaimPolicy``
 - ``OTelAttribute/k8s/persistentvolume/status/phase``
+- ``OTelAttribute/k8s/persistentvolume/type``
 - ``OTelAttribute/k8s/persistentvolume/uid``
 - ``OTelAttribute/k8s/persistentvolumeclaim/annotation``
 - ``OTelAttribute/k8s/persistentvolumeclaim/label``
@@ -5341,6 +5379,8 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``OTelAttribute/k8s/pod/status/phase``
 - ``OTelAttribute/k8s/pod/status/reason``
 - ``OTelAttribute/k8s/pod/uid``
+- ``OTelAttribute/k8s/pod/volume/name``
+- ``OTelAttribute/k8s/pod/volume/type``
 - ``OTelAttribute/k8s/replicaset/annotation``
 - ``OTelAttribute/k8s/replicaset/label``
 - ``OTelAttribute/k8s/replicaset/name``
@@ -5366,13 +5406,21 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 - ``OTelAttribute/k8s/statefulset/name``
 - ``OTelAttribute/k8s/statefulset/uid``
 - ``OTelAttribute/k8s/storageclass/name``
-- ``OTelAttribute/k8s/volume/name``
-- ``OTelAttribute/k8s/volume/type``
 
 ### Deprecated Kubernetes Attributes
 
+- ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/apiVersion``
+- ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/kind``
+- ``Tracing/SpanAttributes/K8sAttributes/HpaAttributes/ScaletargetrefAttributes/NestedSpanAttributes/name``
 - ``Tracing/SpanAttributes/K8sAttributes/PodAttributes/labels``
+- ``Tracing/SpanAttributes/K8sAttributes/VolumeAttributes/NestedSpanAttributes/name``
+- ``Tracing/SpanAttributes/K8sAttributes/VolumeAttributes/NestedSpanAttributes/type``
+- ``OTelAttribute/k8s/hpa/scaletargetref/apiVersion``
+- ``OTelAttribute/k8s/hpa/scaletargetref/kind``
+- ``OTelAttribute/k8s/hpa/scaletargetref/name``
 - ``OTelAttribute/k8s/pod/labels``
+- ``OTelAttribute/k8s/volume/name``
+- ``OTelAttribute/k8s/volume/type``
 
 ### Kafka Attributes
 
@@ -5847,10 +5895,14 @@ z/OS attributes have moved to the [OpenTelemetry Mainframe semantic conventions 
 
 ### RabbitMQ Attributes
 
+- ``Tracing/SpanAttributes/RabbitmqAttributes/ClusterAttributes/NestedSpanAttributes/name``
 - ``Tracing/SpanAttributes/RabbitmqAttributes/DestinationAttributes/NestedSpanAttributes/routingKey``
 - ``Tracing/SpanAttributes/RabbitmqAttributes/MessageAttributes/NestedSpanAttributes/deliveryTag``
+- ``Tracing/SpanAttributes/RabbitmqAttributes/VhostAttributes/NestedSpanAttributes/name``
+- ``OTelAttribute/rabbitmq/cluster/name``
 - ``OTelAttribute/rabbitmq/destination/routingKey``
 - ``OTelAttribute/rabbitmq/message/deliveryTag``
+- ``OTelAttribute/rabbitmq/vhost/name``
 
 ### RocketMQ Attributes
 
